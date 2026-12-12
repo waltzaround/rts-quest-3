@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@types/three": "^0.183.1",
-    "vite": "^8.2.2",
+    "vite": "8.2.6",
     "vitest": "^4.1.11"
   }
 }
