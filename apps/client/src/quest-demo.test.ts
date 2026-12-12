@@ -15,7 +15,7 @@ describe("endless navigation demo", () => {
     for (let i = 0; i < 400; i++) { battle.advance(0.05); battle = demo.update(battle); shots += battle.projectiles.length; }
     expect(battle.fleet(0)[0]!.position).not.toEqual(before); expect(shots).toBeGreaterThan(0);
     expect(battle.fleet(0).length).toBeLessThanOrEqual(DEMO_TEAM_CAP); expect(battle.fleet(1).length).toBeLessThanOrEqual(DEMO_TEAM_CAP);
-  });
+  }, 15_000); // 400 simulation ticks; GitHub runners have taken about 8s.
   it("replenishes casualties and starts a new round after victory", () => {
     const demo = new QuestDemo(); const battle = demo.create();
     battle.fleet(0).slice(0, 3).forEach(e => { e.health = 0; });
@@ -64,7 +64,7 @@ describe("endless navigation demo", () => {
     }
     expect(maximumShots).toBeGreaterThan(0); expect(maximumShots).toBeLessThanOrEqual(PROJECTILE_CAP);
     console.info(`${DEMO_TEAM_CAP * 2}-ship spatial demo: ${((performance.now() - start) / 2400).toFixed(3)} ms/tick on this host; peak ${maximumShots} projectiles (not a headset GPU benchmark).`);
-  }, 30000); // Two simulated minutes with the expanded 128-ship roster with 18 additional armed stations.
+  }, 60_000); // Two simulated minutes with 128 ships and 18 armed stations; allow for shared runners.
   it("respects pause and resumes reinforcement when played", () => {
     const demo = new QuestDemo(), battle = demo.create();
     battle.togglePause(); battle.fleet(0)[0]!.health = 0; battle.tick = 60;

@@ -80,7 +80,7 @@ describe("separate demo encounters", () => {
     battle.tick += 60; demo.update(battle);
     for (const site of DEMO_COMBAT_SITES) for (const side of [0, 1] as const)
       expect(battle.fleet(side).filter(e => e.encounterId === site.id)).toHaveLength(site.roster.length);
-  }, 15000); // One simulated minute with defenses and travelling replacements.
+  }, 30_000); // One simulated minute across three encounters; allow for shared runners.
 });
 
 it("keeps the flag layer well beyond the model threshold and reserves counts for the furthest zoom", () => {
